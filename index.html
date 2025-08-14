@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TALC PHYSIS Portal Process</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --background-color: #f4f7f6;
+            --text-color: #34495e;
+            --card-bg: #ffffff;
+            --border-color: #dfe6e9;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            --border-radius: 12px;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, var(--primary-color), #34495e);
+            color: white;
+            border-bottom-left-radius: var(--border-radius);
+            border-bottom-right-radius: var(--border-radius);
+        }
+
+        .logo {
+            width: 150px;
+            margin-bottom: 20px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            font-weight: 700;
+            animation: fadeInDown 1.2s ease-out;
+        }
+        
+        .header p {
+            margin-top: 10px;
+            font-size: 1.1rem;
+            font-weight: 300;
+            animation: fadeInDown 1.4s ease-out;
+        }
+
+        .main-accordion {
+            margin-top: 30px;
+        }
+
+        .main-accordion-item {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .main-accordion-header {
+            padding: 20px 25px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--primary-color);
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+        
+        .main-accordion-header:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        .main-accordion-header::after {
+            content: '+';
+            font-size: 2rem;
+            font-weight: 300;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .main-accordion-item.active .main-accordion-header::after {
+            transform: rotate(45deg);
+        }
+
+        .main-accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out, padding 0.5s ease-out;
+            padding: 0 25px;
+        }
+
+        .sub-accordion-item {
+            border-bottom: 1px solid var(--border-color);
+        }
+        .sub-accordion-item:last-child {
+            border-bottom: none;
+        }
+
+        .sub-accordion-header {
+            padding: 20px 0;
+            cursor: pointer;
+            font-size: 1.2rem;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--secondary-color);
+        }
+        
+        .sub-accordion-header:hover {
+            color: var(--primary-color);
+        }
+        
+        .sub-accordion-header::after {
+            content: '›';
+            font-size: 2rem;
+            line-height: 1;
+            font-weight: bold;
+            transition: transform 0.3s ease;
+        }
+        
+        .sub-accordion-item.active .sub-accordion-header::after {
+             transform: rotate(90deg);
+        }
+
+        .sub-accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out;
+            padding-bottom: 0;
+        }
+        
+        .content-box {
+            padding-bottom: 25px;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 15px;
+        }
+
+        li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            top: -2px;
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+        }
+
+        strong {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .process-flow-summary {
+            background-color: #eaf5fd;
+            border: 1px solid #aed6f1;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        
+        .process-flow-summary .arrow-right {
+            font-weight: bold;
+            color: var(--secondary-color);
+            margin: 0 8px;
+        }
+        
+        .flowchart {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .flow-step {
+            width: 95%;
+            background-color: var(--background-color);
+            border: 1px solid var(--border-color);
+            border-left: 5px solid var(--secondary-color);
+            padding: 15px 20px;
+            border-radius: var(--border-radius);
+            margin: 0 auto;
+            text-align: left;
+            position: relative;
+        }
+
+        .arrow-down {
+            width: 2px;
+            height: 40px;
+            background-color: var(--secondary-color);
+            position: relative;
+            margin: 5px 0;
+        }
+
+        .arrow-down::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-top: 10px solid var(--secondary-color);
+        }
+
+        .flow-step h4 {
+            margin-top: 0;
+            color: var(--primary-color);
+        }
+        
+        .flow-step p {
+            margin-bottom: 0;
+        }
+
+        .warning-box {
+            background-color: #fdedec;
+            border-left: 5px solid #e74c3c;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 8px;
+        }
+        
+        a {
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Animation Keyframes */
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .header h1 { font-size: 2rem; }
+            .header p { font-size: 1rem; }
+            .main-accordion-header { font-size: 1.2rem; }
+            .sub-accordion-header { font-size: 1rem; }
+            .process-flow-summary { flex-direction: column; align-items: flex-start; }
+            .process-flow-summary .arrow-right { transform: rotate(90deg); margin: 5px 0 5px 8px; }
+        }
+        
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <img src="https://fees.talcworld.com/static/media/logo-light.6d227ed7ba1a9e559495.png" alt="Logo" class="logo">
+        <h1>TALC PHYSIS Portal Process</h1>
+        <p>Your interactive guide to managing students and fees.</p>
+    </div>
+
+    <div class="container">
+        
+        <div class="main-accordion">
+
+            <div class="main-accordion-item">
+                <div class="main-accordion-header">Student & Organization Management</div>
+                <div class="main-accordion-content">
+                    
+                    <div class="sub-accordion-item">
+                        <div class="sub-accordion-header">Dashboard Overview</div>
+                        <div class="sub-accordion-content">
+                            <div class="content-box">
+                                <p>This is the main landing page after login, giving a snapshot of key metrics.</p>
+                                <ul>
+                                    <li><strong>Payment Summary:</strong> Total fees collected via gateways.</li>
+                                    <li><strong>Student Categorization:</strong> Student counts by center and program.</li>
+                                    <li><strong>Tuition Summaries:</strong> A quick view of paid vs. unpaid tuition.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sub-accordion-item">
+                        <div class="sub-accordion-header">Organization Tab (Prerequisites)</div>
+                        <div class="sub-accordion-content">
+                            <div class="content-box">
+                                <div class="process-flow-summary">
+                                  <strong>Quick Flow:</strong> Clusters <span class="arrow-right">›</span> Programs <span class="arrow-right">›</span> Category <span class="arrow-right">›</span> Center <span class="arrow-right">›</span> Academic Year <span class="arrow-right">›</span> Payment Channel
+                                </div>
+                                <p>This section must be configured before adding fees or students.</p>
+                                <div class="flowchart">
+                                    <div class="flow-step"><h4>1. Clusters & Program Types</h4><p>Define logical groups for centers and the programs you offer.</p></div>
+                                    <div class="arrow-down"></div>
+                                    <div class="flow-step"><h4>2. Category & Center</h4><p>Define student categories and add your physical centers with full details.</p></div>
+                                    <div class="arrow-down"></div>
+                                    <div class="flow-step"><h4>3. Academic Year & Payment Channel</h4><p>Define your academic sessions (e.g., '2025-2026') and allocate payment gateways to students.</p></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="sub-accordion-item">
+                        <div class="sub-accordion-header">Student Registration Flow</div>
+                        <div class="sub-accordion-content">
+                           <div class="content-box">
+                               <div class="process-flow-summary">
+                                  <strong>Quick Flow:</strong> Add Student <span class="arrow-right">›</span> Parent Pays Observation Fee & Fills Form <span class="arrow-right">›</span> Schedule Observation <span class="arrow-right">›</span> Change Status to Admitted <span class="arrow-right">›</span> Parent Pays Registration Fee
+                                </div>
+                               <p>This flow covers the entire process from a new lead to an admitted student.</p>
+                               <div class="flowchart">
+                                   <div class="flow-step"><h4>Step 1: Add New Student</h4><p>Go to <strong>Student Registration > Add New Student</strong>. Enter parent's contact info, center, and cluster.</p></div>
+                                   <div class="arrow-down"></div>
+                                   <div class="flow-step"><h4>Step 2: Automated Email to Parent</h4><p>The system sends an email with an <strong>application form link</strong> and a payment request for the <strong>observation fee</strong>.</p></div>
+                                   <div class="arrow-down"></div>
+                                   <div class="flow-step"><h4>Step 3: Manage Application & Observation</h4><p>After parent action, you can <strong>check form status</strong>, <strong>update photos</strong>, and <strong>schedule the observation</strong> in the portal.</p></div>
+                                   <div class="arrow-down"></div>
+                                   <div class="flow-step"><h4>Step 4: Update Admission Status</h4><p>After observation, change the student's status (to <strong>Admitted</strong>, <strong>Not Admitted</strong>, or <strong>Archived</strong>).</p></div>
+                                   <div class="arrow-down"></div>
+                                   <div class="flow-step"><h4>Step 5: Final Registration Fee</h4><p>If <strong>Admitted</strong>, an automatic email is sent to the parent with a link to pay the final <strong>registration fees</strong>.</p></div>
+                               </div>
+                           </div>
+                        </div>
+                    </div>
+                    
+                    <div class="sub-accordion-item">
+                        <div class="sub-accordion-header">Student Database</div>
+                        <div class="sub-accordion-content">
+                             <div class="content-box">
+                                <div class="process-flow-summary">
+                                  <strong>Quick Flow:</strong> Select View (Active/Inactive) <span class="arrow-right">›</span> Apply Filters <span class="arrow-right">›</span> Perform Action (Download/Edit/Delete/Bulk Send)
+                                </div>
+                                <p>This is the central hub for managing all student records.</p>
+                                <ul>
+                                    <li><strong>View & Filter:</strong> Use powerful filters to view student lists.</li>
+                                    <li><strong>Download Data:</strong> Export filtered lists as <strong>PDF</strong> or <strong>CSV</strong>.</li>
+                                    <li><strong>Actions:</strong> On individual or bulk-selected students, you can <strong>resend applications</strong>, <strong>edit info</strong>, or <strong>delete</strong> records.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="sub-accordion-item">
+                        <div class="sub-accordion-header">Parent Tab</div>
+                        <div class="sub-accordion-content">
+                            <div class="content-box">
+                                <p>Manage parent accounts directly.</p>
+                                <ul>
+                                    <li><strong>Search Parent:</strong> Find a parent by their contact information.</li>
+                                    <li><strong>Reset Password:</strong> Trigger a password reset for the parent portal.</li>
+                                    <li><strong>Add New Student:</strong> Enroll another child under an existing parent.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sub-accordion-item">
+                        <div class="sub-accordion-header">User List (Admin Staff)</div>
+                        <div class="sub-accordion-content">
+                            <div class="content-box">
+                                <p>Manage staff access to the admin portal.</p>
+                                <ul>
+                                    <li><strong>View Users & Roles:</strong> See a list of all staff users and their permissions.</li>
+                                    <li><strong>Add New User:</strong> Create accounts for new staff members.</li>
+                                    <li><strong>Reset User Password:</strong> Reset a staff member's password.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="main-accordion-item">
+                <div class="main-accordion-header">Fees & Payments Management</div>
+                <div class="main-accordion-content">
+                    
+                    <div class="sub-accordion-item">
+                        <div class="sub-accordion-header">Tuition Fees Setup</div>
+                        <div class="sub-accordion-content">
+                            <div class="content-box">
+                                <div class="process-flow-summary">
+                                    <strong>Quick Flow:</strong> Go to Organization Tab <span class="arrow-right">›</span> Define Fee (for a Year/Program/Center) <span class="arrow-right">›</span> Fee Auto-Assigned to Matching Students
+                                </div>
+                                <p>Define the primary fee structure for your programs.</p>
+                                <ul>
+                                    <li><strong>Matching Criteria:</strong> Fees are assigned only when a student's <strong>Center, Program, and Cluster</strong> match the fee setup.</li>
+                                    <li><strong>Installments & Late Fees:</strong> The total amount is split into <strong>three installments</strong>. A daily late fee applies for 15 days, after which the student becomes <strong>inactive</strong>.</li>
+                                </ul>
+                                <div class="warning-box">
+                                  <p><strong>Re-registration:</strong> To reactivate an account, a re-registration fee (default: <strong>₹10,000</strong>) must be paid.</p>
+                                  <p><strong>Non-Editable:</strong> Once a payment is received, the fee structure cannot be edited.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="sub-accordion-item">
+                        <div class="sub-accordion-header">Discount Setup & Allocation</div>
+                        <div class="sub-accordion-content">
+                            <div class="content-box">
+                                <div class="process-flow-summary">
+                                    <strong>Quick Flow:</strong> Create Discount (under Organization) <span class="arrow-right">›</span> Go to Student Database <span class="arrow-right">›</span> Filter & Select Students <span class="arrow-right">›</span> Bulk Allocate Discount
+                                </div>
+                                <p>Create and manage discounts for tuition fees.</p>
+                                <ul>
+                                    <li><strong>Creation:</strong> Define a discount with a name, type (<strong>percentage/amount</strong>), value, and date range.</li>
+                                    <li><strong>Allocation:</strong> Discounts apply only to tuition fees and can be allocated to students <strong>in bulk</strong>.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sub-accordion-item">
+                        <div class="sub-accordion-header">Other Fees Setup</div>
+                        <div class="sub-accordion-content">
+                            <div class="content-box">
+                                <p>Add supplementary fees (e.g., for books, events) under the <strong>Organization Tab</strong>.</p>
+                                <ul>
+                                    <li><strong>Frequency:</strong> Can be set as <strong>One-time</strong>, <strong>Quarterly</strong>, or <strong>Annual</strong>.</li>
+                                    <li><strong>Automation:</strong> Can be configured with its own late fees and reminder dates.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="sub-accordion-item">
+                        <div class="sub-accordion-header">Fee Approval (Direct Payments)</div>
+                        <div class="sub-accordion-content">
+                            <div class="content-box">
+                                <div class="process-flow-summary">
+                                    <strong>Quick Flow:</strong> Parent Uploads Screenshot <span class="arrow-right">›</span> Admin goes to Fee Approval <span class="arrow-right">›</span> Review & Set Status (Approved/Rejected/etc.)
+                                </div>
+                                <p>Verify payments made directly to the bank account.</p>
+                                <ul>
+                                    <li>Admins review uploaded screenshots and transaction details here.</li>
+                                    <li>Set payment status to <strong>Approved, Rejected, Incomplete,</strong> or <strong>Refund</strong>.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sub-accordion-item">
+                        <div class="sub-accordion-header">Late Fee Management (Re-registration)</div>
+                        <div class="sub-accordion-content">
+                            <div class="content-box">
+                                <div class="process-flow-summary">
+                                    <strong>Quick Flow:</strong> Go to Late Fee Tab <span class="arrow-right">›</span> Select Inactive Student <span class="arrow-right">›</span> Apply Re-registration Fee
+                                </div>
+                                <p>This section lists all <strong>inactive</strong> students. Applying the fee generates a new payment link for the parent to reactivate the account.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const mainHeaders = document.querySelectorAll('.main-accordion-header');
+            const subHeaders = document.querySelectorAll('.sub-accordion-header');
+            const largeMaxHeight = '5000px'; // A large enough value to accommodate all content
+
+            mainHeaders.forEach(header => {
+                header.addEventListener('click', () => {
+                    const mainItem = header.parentElement;
+                    const mainContent = header.nextElementSibling;
+                    const isActive = mainItem.classList.contains('active');
+
+                    // Close all other main accordions
+                    document.querySelectorAll('.main-accordion-item.active').forEach(openItem => {
+                        if (openItem !== mainItem) {
+                            openItem.classList.remove('active');
+                            openItem.querySelector('.main-accordion-content').style.maxHeight = '0';
+                            openItem.querySelector('.main-accordion-content').style.padding = '0 25px';
+                        }
+                    });
+                    
+                    // Toggle current main accordion
+                    mainItem.classList.toggle('active', !isActive);
+                    if (!isActive) {
+                        mainContent.style.maxHeight = largeMaxHeight;
+                        mainContent.style.padding = '10px 25px';
+                    } else {
+                        mainContent.style.maxHeight = '0';
+                        mainContent.style.padding = '0 25px';
+                    }
+                });
+            });
+
+            subHeaders.forEach(header => {
+                header.addEventListener('click', () => {
+                    const subItem = header.parentElement;
+                    const subContent = header.nextElementSibling;
+                    const isActive = subItem.classList.contains('active');
+                    
+                    subItem.classList.toggle('active', !isActive);
+                    if (!isActive) {
+                        subContent.style.maxHeight = largeMaxHeight;
+                        subContent.style.paddingBottom = '25px';
+                    } else {
+                        subContent.style.maxHeight = '0';
+                    }
+                });
+            });
+
+        });
+    </script>
+
+</body>
+</html>
